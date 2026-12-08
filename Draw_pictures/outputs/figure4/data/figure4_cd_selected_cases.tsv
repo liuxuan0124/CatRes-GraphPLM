@@ -1,0 +1,3 @@
+case_id	panel	dataset	protein_id	threshold	tp	fp	fn	precision	recall	f1	pdb_path
+case1	C	EF_fold	1o7j-A	0.58	6	0	0	1.000000	1.000000	1.000000	/home/liuxuan/liuxuan/CatRes-GraphPLM/Dataset/raw_dataset/EF_fold/PDB/SavechainPDB/1o7j-A.pdb
+case2	D	PC	1b93-A	0.27	6	1	0	0.857143	1.000000	0.923077	/home/liuxuan/liuxuan/CatRes-GraphPLM/Dataset/raw_dataset/PC/PDB/SavechainPDB/1b93-A.pdb

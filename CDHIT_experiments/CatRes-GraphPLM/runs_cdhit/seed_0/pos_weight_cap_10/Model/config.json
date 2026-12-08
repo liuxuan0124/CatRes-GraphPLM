@@ -1,0 +1,33 @@
+{
+  "architecture": "PLM branch encodes ProtT5+ESM2 without graph convolution; local branch encodes atom+seqfea with contact-map GCN x3; sigmoid gate fuses h_local and h_plm.",
+  "dataset_root": "/home/liuxuan/liuxuan/CatRes-GraphPLM/Dataset/CD-HIT_dataset",
+  "dataset_version": "CD-HIT filtered dataset: training proteins with >=40% identity to any test protein removed",
+  "dropout": 0.2,
+  "early_stopping_after_epoch": 50,
+  "experiment": "CatRes-GraphPLM CD-HIT-40 training seed0 cap10.0",
+  "hidden_dim": 512,
+  "input_dim": 2318,
+  "input_features": "ProtT5 residue embedding + ESM2 raw residue embedding + atom feature + seqfea + contact_map 6A; no PSSM/HHM/SaProt/DSSP/SASA/B-factor/depth/density",
+  "loss": "BCEWithLogitsLoss with capped positive residue weight",
+  "map_cutoff": 6.0,
+  "num_gcn_layers": 3,
+  "pos_weight": 10.0,
+  "pos_weight_cap": 10.0,
+  "probability": "sigmoid(logit - log(pos_weight)) for validation and test",
+  "save_best_from_epoch": 1,
+  "seed": 0,
+  "split_mode": "SCREEN order-based split: first 90% train, last 10% validation; seed does not affect the split",
+  "train_proteins": 520,
+  "train_residues": {
+    "negative": 184199,
+    "positive": 2103,
+    "total": 186302
+  },
+  "valid_proteins": 58,
+  "valid_ratio": 0.1,
+  "valid_residues": {
+    "negative": 20575,
+    "positive": 213,
+    "total": 20788
+  }
+}

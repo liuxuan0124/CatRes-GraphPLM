@@ -20,7 +20,7 @@ from crpred_core import (
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="CRpred-adapted baseline on CatSite-GraphPLM data.")
+    parser = argparse.ArgumentParser(description="CRpred-adapted baseline on CatRes-GraphPLM data.")
     parser.add_argument("--dataset-root", default=str(default_dataset_root()))
     parser.add_argument("--model-dir", default=str(Path(__file__).resolve().parent / "Model"))
     parser.add_argument("--results-dir", default=str(Path(__file__).resolve().parent / "results"))
@@ -137,7 +137,7 @@ def main():
         "dataset_root": str(dataset_root),
         "split_mode": "SCREEN order-based split: first 90% train, last 10% validation; seed does not affect split",
         "input_features": "ResType one-hot + processed PSSM 21-window + PSSM entropy 21-window + Eisenberg hydrophobicity windows + train-mined CRPair motifs + optional seqfea",
-        "note": "Original CRpred used PSI-BLAST PSSM/WOP and CRPair motifs from ST-1109. This adaptation uses CatSite-GraphPLM processed PSSM and mines CRPair motifs from the training split only.",
+        "note": "Original CRpred used PSI-BLAST PSSM/WOP and CRPair motifs from ST-1109. This adaptation uses CatRes-GraphPLM processed PSSM and mines CRPair motifs from the training split only.",
         "model": "RBF SVM",
         "svm_c": args.svm_c,
         "svm_gamma": args.svm_gamma,

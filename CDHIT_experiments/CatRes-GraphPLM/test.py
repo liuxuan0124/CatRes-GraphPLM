@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 from torch.utils.data import DataLoader
 
-from catsite_graphplm_core import (
+from catres_graphplm_core import (
     BATCH_SIZE,
     TEST_DATASETS,
     DualPLMGatedGraphGCN,

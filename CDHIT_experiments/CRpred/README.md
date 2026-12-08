@@ -1,6 +1,6 @@
 # CRpred-adapted Baseline
 
-This folder implements a CRpred-style sequence baseline for fair comparison on CatSite-GraphPLM data.
+This folder implements a CRpred-style sequence baseline for fair comparison on CatRes-GraphPLM data.
 
 Original paper:
 
@@ -41,7 +41,7 @@ last 10% training_data proteins: validation
 seed = 0
 ```
 
-Testing uses the same policy as CatSite-GraphPLM:
+Testing uses the same policy as CatRes-GraphPLM:
 
 ```text
 Each test dataset searches its own max-F1 threshold.

@@ -19,7 +19,7 @@ from l1pred_core import (
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="L1pred-adapted L1 logistic regression baseline on CatSite-GraphPLM data.")
+    parser = argparse.ArgumentParser(description="L1pred-adapted L1 logistic regression baseline on CatRes-GraphPLM data.")
     parser.add_argument("--dataset-root", default=str(default_dataset_root()))
     parser.add_argument("--model-dir", default=str(Path(__file__).resolve().parent / "Model"))
     parser.add_argument("--results-dir", default=str(Path(__file__).resolve().parent / "results"))
@@ -113,7 +113,7 @@ def main():
         "dataset_root": str(dataset_root),
         "split_mode": "SCREEN order-based split: first 90% train, last 10% validation; no random protein split",
         "input_features": "L1pred RT + OP + ACH + JSD + VJSD, optional original-script PSSM166, and CatSite seqfea as replacement for unavailable SS/ASA/Consurf predictors",
-        "note": "Original L1pred used PSIPRED SS, RVP-net ASA, and Consurf web scores. This adaptation uses only CatSite-GraphPLM available features to keep comparison on the same dataset/features.",
+        "note": "Original L1pred used PSIPRED SS, RVP-net ASA, and Consurf web scores. This adaptation uses only CatRes-GraphPLM available features to keep comparison on the same dataset/features.",
         "classifier": "sklearn LogisticRegression(penalty='l1', solver='saga')",
         "half_window": args.half_window,
         "neg_per_pos": args.neg_per_pos,

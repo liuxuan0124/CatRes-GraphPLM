@@ -1,7 +1,7 @@
 {
   "provenance": "Derived from the packaged current ID list using the main model default split; not recovered historical split files.",
-  "loader": "CatRes_myproject/catres_graphplm_core.py:load_training_dataframe",
-  "split_implementation": "CatRes_myproject/train.py",
+  "loader": "CatRes-GraphPLM/catres_graphplm_core.py:load_training_dataframe",
+  "split_implementation": "CatRes-GraphPLM/train.py",
   "valid_ratio": 0.1,
   "split_rule": "split_index = int(len(ids) * (1.0 - valid_ratio)); first rows train, remaining rows validation; no shuffling",
   "source_id_file": "Dataset/raw_dataset/training_data/training_id_withEC.txt",

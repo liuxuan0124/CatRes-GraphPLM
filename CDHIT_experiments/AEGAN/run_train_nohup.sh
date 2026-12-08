@@ -33,7 +33,7 @@ echo '[SEED]' '$SEED'
 echo '[EPOCHS]' '$EPOCHS'
 echo '[NUM_WORKERS]' '$NUM_WORKERS'
 
-PYTHONUNBUFFERED=1 '$PYTHON_BIN' -u train_aegan_catsite.py \
+PYTHONUNBUFFERED=1 '$PYTHON_BIN' -u train_aegan_catres_graphplm.py \
   --dataset-root '$DATASET_ROOT' \
   --model-dir '$EXP_DIR/Model' \
   --results-dir '$EXP_DIR/results' \
@@ -55,7 +55,7 @@ PYTHONUNBUFFERED=1 '$PYTHON_BIN' -u train_aegan_catsite.py \
 
 echo '[TRAIN_DONE]' \$(date)
 
-PYTHONUNBUFFERED=1 '$PYTHON_BIN' -u test_aegan_catsite.py \
+PYTHONUNBUFFERED=1 '$PYTHON_BIN' -u test_aegan_catres_graphplm.py \
   --dataset-root '$DATASET_ROOT' \
   --model-dir '$EXP_DIR/Model' \
   --dataset all \
@@ -67,7 +67,7 @@ echo '[DONE]' \$(date)
 " > "$LOG_FILE" 2>&1 &
 
 echo $! > "$PID_FILE"
-echo "Started AEGAN CatSite-adapted training/testing with nohup."
+echo "Started AEGAN CatRes-GraphPLM-adapted training/testing with nohup."
 echo "PID: $(cat "$PID_FILE")"
 echo "Log: $EXP_DIR/$LOG_FILE"
 echo "Follow progress:"

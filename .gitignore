@@ -7,22 +7,30 @@ __pycache__/
 .venv/
 venv/
 
-# Generated training artifacts and figures
-logs/
-results/
-runs/
-runs_cdhit/
-Model/
+# Generated artifacts; retain text configurations and result tables
+**/Model/*
+!**/Model/config.json
+!**/Model/best_valid_metrics.json
 updated_enzfeas/
-Draw_pictures/
 *.log
 *.pid
+*.start
 nohup.out
+.mplconfig/
+.cache/
+*.png
+*.pdf
+*.jpg
+*.jpeg
+*.svg
+*.gif
 
 # Weights, embeddings, structures, and feature caches
 *.pt
 *.pth
 *.ckpt
+*.safetensors
+*.bin
 *.pkl
 *.h5
 *.hdf5
@@ -43,3 +51,8 @@ SaProt/
 pssm/
 hhm/
 .cdhit_work_tmp/
+external_models/
+downloads/
+*.zip
+*.tar
+*.tar.gz

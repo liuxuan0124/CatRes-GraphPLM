@@ -42,7 +42,7 @@ run_train() {
   {
     echo "[START TRAIN] $(date)"
     print_config
-    "${PYTHON_BIN}" -u train_aegan_catsite.py \
+    "${PYTHON_BIN}" -u train_aegan_catres_graphplm.py \
       --dataset-root "${DATASET_ROOT}" \
       --model-dir "${EXP_DIR}/Model" \
       --results-dir "${EXP_DIR}/results" \
@@ -69,7 +69,7 @@ run_test() {
   {
     echo "[START TEST] $(date)"
     print_config
-    "${PYTHON_BIN}" -u test_aegan_catsite.py \
+    "${PYTHON_BIN}" -u test_aegan_catres_graphplm.py \
       --dataset-root "${DATASET_ROOT}" \
       --model-dir "${EXP_DIR}/Model" \
       --dataset all \

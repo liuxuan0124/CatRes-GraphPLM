@@ -15,7 +15,7 @@ cd "$EXP_DIR"
 mkdir -p logs results
 
 STAMP="$(date +%Y%m%d_%H%M%S)"
-PYTHONUNBUFFERED=1 "$PYTHON_BIN" -u test_aegan_catsite.py \
+PYTHONUNBUFFERED=1 "$PYTHON_BIN" -u test_aegan_catres_graphplm.py \
   --dataset-root "$DATASET_ROOT" \
   --model-dir "$EXP_DIR/Model" \
   --dataset all \
