@@ -1,0 +1,6 @@
+Python: 3.8.16 (default, Jun 12 2023, 18:09:05) 
+[GCC 11.2.0]
+Executable: /home/liuxuan/miniconda3/envs/MPBind/bin/python
+PyTorch: 1.13.1
+CUDA build: 11.6
+

@@ -1,0 +1,27 @@
+{
+  "raw_dataset": "/home/liuxuan/liuxuan/CatRes-GraphPLM/Dataset/raw_dataset",
+  "out_dataset": "/home/liuxuan/liuxuan/CatRes-GraphPLM/Dataset/CD-HIT_dataset",
+  "identity_threshold": 0.4,
+  "comparison": "remove training sequences with identity >= threshold to any test sequence",
+  "test_reference_datasets": [
+    "EF_fold",
+    "EF_superfamily",
+    "HA_superfamily",
+    "NN",
+    "PC"
+  ],
+  "test_reference_unique_ids": 690,
+  "test_reference_unique_sequences": 649,
+  "training_before": 1055,
+  "training_after": 578,
+  "training_removed": 477,
+  "retained_fasta": "/home/liuxuan/liuxuan/CatRes-GraphPLM/Dataset/CD-HIT_dataset/cdhit_work/training_filtered_lt40_to_tests.fasta",
+  "removed_report": "/home/liuxuan/liuxuan/CatRes-GraphPLM/Dataset/CD-HIT_dataset/cdhit_work/removed_train_ge40_to_tests.tsv",
+  "cd_hit_command": {
+    "bin": "cd-hit-2d",
+    "identity": 0.4,
+    "word_size": 2,
+    "threads": 8,
+    "memory": 0
+  }
+}

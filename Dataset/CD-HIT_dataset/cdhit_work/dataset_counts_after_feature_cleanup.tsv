@@ -1,0 +1,7 @@
+Dataset	ID数	Label数	Catalytic	Non-catalytic	Bad label records
+training_data = CD-HIT filtered training set	578	578	2316	204774	0
+EF_fold	189	189	605	48223	0
+EF_superfamily	236	236	716	62677	0
+HA_superfamily	282	282	933	97976	0
+NN	163	163	599	56309	0
+PC	81	81	289	24493	0
