@@ -1,6 +1,6 @@
 # Data sources and local feature extraction
 
-Run these commands from the repository root after activating `catres-graphplm`. Select one dataset variant at a time. Features are generated locally from the packaged sequences, labels, and IDs.
+Run these commands from the repository root after activating `catres-graphplm`. Prepare sequences, residue labels, and ID lists first, then generate features locally.
 
 ## External resources
 
@@ -10,10 +10,24 @@ Run these commands from the repository root after activating `catres-graphplm`. 
 | Experimental structures | [RCSB PDB](https://www.rcsb.org/) | Structures fetched by `download_missing_pdbs.py` |
 | ProtT5 | [Rostlab/prot_t5_xl_uniref50](https://huggingface.co/Rostlab/prot_t5_xl_uniref50) | Residue embeddings |
 | ESM-2 | [facebook/esm2_t33_650M_UR50D](https://huggingface.co/facebook/esm2_t33_650M_UR50D) | Residue embeddings; this identifier currently redirects to `biohub/esm2_t33_650M_UR50D` |
-| BLAST+ | [NCBI downloads](https://ftp.ncbi.nlm.nih.gov/blast/executables/LATEST/) | Alignment features for relevant baselines |
-| HH-suite | [soedinglab/hh-suite](https://github.com/soedinglab/hh-suite) | HMM profiles for relevant baselines |
 
-Use the repository's experiment-specific ID lists and labels for the published partitions. The SCREEN archive is a source reference, not a replacement for those partitions. The main-model commands below do not require downloading the full SCREEN feature archive.
+Obtain the benchmark sequences, residue labels, and ID lists from the SCREEN dataset page above. Place the input files under a local dataset root with this layout:
+
+```text
+Dataset/raw_dataset/
+├── training_data/
+│   ├── training_id_withEC.txt
+│   └── training_label.txt
+├── EF_fold/
+│   ├── test-EF_fold_id.txt
+│   └── EF_fold_enzyme_label.txt
+├── EF_superfamily/
+├── HA_superfamily/
+├── NN/
+└── PC/
+```
+
+Each test directory follows the same naming rule: `test-<dataset>_id.txt` and `<dataset>_enzyme_label.txt`. Label files use three-line records: an ID header starting with `>`, an amino-acid sequence, and a string of residue labels. The training loader preserves ID-list order and uses the first 90% for training and the remainder for validation by default. Exact reproduction of a recorded run requires matching its input IDs, sequences, labels, ordering, and preprocessing versions; an upstream download is not by itself evidence that these match.
 
 ## 1. Select a dataset and get the embedding models
 
@@ -22,7 +36,7 @@ export CATRES_DATASET="$PWD/Dataset/raw_dataset"
 export CATRES_MODELS="$PWD/external_models"
 ```
 
-For CD-HIT experiments, select `Dataset/CD-HIT_dataset` instead. Filtered IDs are already packaged; extracting features does not require rerunning the filtering step.
+Set `CATRES_DATASET` to the directory containing your prepared training and test input files. That directory is created locally and is ignored by Git.
 
 Download the official model assets with the installed `huggingface_hub` library:
 
@@ -95,10 +109,8 @@ python Data_processed/audit_feature_completeness.py \
   --datasets training_data EF_fold EF_superfamily HA_superfamily NN PC
 ```
 
-The audit also checks auxiliary feature families. Interpret PSSM, HHM, and SaProt entries against the selected model's inputs; the main model uses the five families listed above. Keep the packaged partition lists when addressing missing files.
+The audit also checks auxiliary feature families. Interpret PSSM, HHM, and SaProt entries against the selected model's inputs; the main model uses the five families listed above. Preserve your chosen partition lists when addressing missing files.
 
-## Baseline preprocessing
-
-SCREEN and other adapted baselines require additional evolutionary inputs. The original SCREEN feature-generation code and database instructions are in `CDHIT_experiments/SCREEN/feature_extract.py` and its README. Configure the BLAST/HH-suite binaries and databases for your machine. `Data_processed/place_result_pssm_hhm.py` places and parses existing PSSM/HHM outputs; it does not run the sequence searches.
+## Additional preprocessing utilities
 
 Original server examples, optional SaProt extraction, and CD-HIT filtering commands remain in `Data_processed/FEATURE_COMMANDS.md`. Adapt their absolute paths to your installation. SaProt is an auxiliary option and is not an input of the final CatRes-GraphPLM model.

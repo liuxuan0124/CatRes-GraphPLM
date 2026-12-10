@@ -7,6 +7,13 @@ __pycache__/
 .venv/
 venv/
 
+# Keep the published repository focused on the main model
+/Ablation_study_alldatasets/
+/CDHIT_experiments/
+/Dataset/
+/Draw_pictures/
+/envs/
+
 # Generated artifacts; retain text configurations and result tables
 **/Model/*
 !**/Model/config.json
